@@ -1,0 +1,77 @@
+HOME IMPORT — WITHIN 48 HOURS OF THE CEREMONY
+==============================================
+Your key exists as a passphrase-protected backup on your household
+stick. It does nothing there. Within 48 hours, put it to work on your
+own computer and prove it — while the passphrase is fresh and Pilgrim
+can still redo your turn easily if something is wrong.
+
+1. PASSWORD MANAGER FIRST (10 minutes)
+--------------------------------------
+- Put your key passphrase in your password manager now, as its own
+  entry ("OpenPGP key passphrase — [your email]").
+- No password manager yet? Today is the day: Bitwarden (free) or
+  1Password, or Apple/Google built-in. One strong master passphrase,
+  passkey/2FA on the manager and on your email. Sheet 04 explains why.
+
+2. INSTALL THUNDERBIRD AND CONNECT YOUR EMAIL
+---------------------------------------------
+- Only from thunderbird.net. Add your existing email account; your
+  address and mail do not change.
+- Set a Primary Password: menu (≡) > Settings > Privacy & Security >
+  Passwords > Use a Primary Password.
+
+3. RUN THE HOME-IMPORT SCRIPT (one command)
+-------------------------------------------
+- Plug in the household stick, open a terminal in the stick folder,
+  run:  ./home-import.sh
+- It imports every public key, shows each fingerprint for checking
+  against the printed 05 directory (type VERIFIED only if all
+  match), then imports YOUR private backup and proves it can sign.
+  Re-running is safe.
+- Then Thunderbird: menu (≡) > Account
+  Settings > [your account] > End-To-End Encryption > Add Key… >
+  Import an existing OpenPGP Key.
+- Choose PRIVATE-DO-NOT-SHARE/Firstname-Lastname-PRIVATE-backup.asc
+  and enter your passphrase when asked.
+- Back in End-To-End Encryption, select your key for the account.
+  Turn ON sign-by-default. Leave encrypt-by-default off until your
+  test messages below succeed.
+- Eject the stick and put it somewhere safe and offline — drawer with
+  important documents, not permanently plugged into the computer.
+  The stick is your backup now. Do not delete the backup file.
+
+4. IMPORT THE OTHER SEVEN PUBLIC KEYS
+------------------------------------
+- Tools > OpenPGP Key Manager > File > Import Public Key(s) From File.
+  Import each .asc from public-keys/ on the stick (or the folder
+  Pilgrim sent after the ceremony).
+- For each one: Key Properties > compare the FULL fingerprint with
+  05-PUBLIC-KEY-DIRECTORY.txt. Match = mark verified/accepted.
+  Mismatch = stop, do not accept, call Pilgrim. That check is the
+  entire reason we gathered in person.
+
+5. PROVE IT (5 minutes)
+-----------------------
+- Send Pilgrim a signed message: "Key live — [your name]."
+- Reply to his encrypted test message. If you can read it and your
+  signature shows valid on his end, you are done.
+- Tell Pilgrim "imported and tested" so he can tick your line off.
+
+IF YOU LIVE IN ANOTHER APP
+--------------------------
+Sheet 03 has the map: classic Outlook on Windows can use Gpg4win/GpgOL
+with the same private backup imported into Kleopatra; Apple Mail needs
+GPG Suite or Thunderbird; Gmail/Yahoo/iCloud webmail cannot do OpenPGP
+natively — Thunderbird connected to the same account is the answer.
+One person, one family key, whichever app holds it.
+
+TROUBLE
+-------
+- Passphrase rejected: slow down, check Caps Lock, try the exact
+  words from the ceremony. Three careful tries, then stop and call
+  Pilgrim — a redo turn is easy now, painful in six months.
+- Key imported but mail will not sign/encrypt: confirm the key is
+  selected under End-To-End Encryption for the right account, and
+  that the email on the key matches the account address exactly.
+- New computer someday: repeat steps 2–5 from the stick backup.
+  That is what the backup is for. Keep the stick.

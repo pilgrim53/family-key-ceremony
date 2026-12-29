@@ -1,0 +1,97 @@
+USING YOUR KEYS IN THE POPULAR EMAIL APPS
+==========================================
+Honest map first: OpenPGP is built into Thunderbird and Proton Mail.
+Gmail, Outlook, Apple Mail, Yahoo and iCloud do NOT do OpenPGP natively —
+they need Thunderbird pointed at the same account, or an add-on. Anyone
+who tells you otherwise is selling something.
+
+THE FAMILY STANDARD
+-------------------
+Install Thunderbird (thunderbird.net) on your computer and connect your
+existing email account to it. Gmail, Outlook.com, Yahoo, iCloud and most
+providers work in Thunderbird. Your address does not change; Thunderbird
+is just a better window into the same mailbox, with keys built in.
+Do sensitive family mail from the computer. Phone mail apps are for
+reading ordinary mail, not for key management.
+
+THUNDERBIRD (Windows / Mac / Linux) — RECOMMENDED
+-------------------------------------------------
+- Your key: Account Settings > [account] > End-To-End Encryption.
+- Everyone else's keys: Tools > OpenPGP Key Manager > File > Import
+  Public Key(s) From File, choose each .asc from public-keys/.
+- Verify each imported key: Key Properties > compare the FULL fingerprint
+  with 05-PUBLIC-KEY-DIRECTORY.txt, then set acceptance to verified
+  ("Yes, I've verified in person this key has the correct fingerprint")
+  only if it matches exactly.
+- Send signed: compose normally; the OpenPGP/signing indicator should be
+  on. Send encrypted: turn on encryption in the compose window; if a
+  recipient's key is missing/unverified, Thunderbird will warn — fix the
+  key, do not just send it in the clear "this once" with secrets inside.
+- Reading: encrypted mail decrypts after you enter your passphrase/
+  Primary Password. A valid signature shows in the message header.
+  An invalid/unknown signature means STOP and ask, by phone, what happened.
+
+GMAIL (web and phone app)
+------------------------
+- No native OpenPGP. "Confidential mode" is not end-to-end encryption;
+  Google can still read it. Do not put family secrets in it.
+- Best: connect the Gmail account to Thunderbird and use keys there.
+- Alternative: Mailvelope or FlowCrypt browser extensions add OpenPGP to
+  Gmail on the web. They work, but you are trusting extension code with
+  your private key in the browser. Family standard is Thunderbird; use an
+  extension only if you understand that trade and keep it updated.
+
+OUTLOOK (Windows / Mac / web / phone)
+------------------------------------
+- No native OpenPGP. Outlook's "Encrypt" button (Microsoft 365) is
+  Microsoft's provider encryption, not your family keys, and outside
+  recipients get links/passcodes. Fine for some things; not this system.
+- Classic Outlook on Windows: Gpg4win's GpgOL add-in adds OpenPGP
+  sign/encrypt buttons using your Kleopatra key. New Outlook and Outlook
+  on the web do not support GpgOL the same way.
+- Simplest reliable route: Thunderbird connected to the same account.
+- Outlook/Apple S/MIME is a different system (certificates from an
+  authority). It does not interoperate with these OpenPGP keys. Do not
+  mix the two and assume a message was protected.
+
+APPLE MAIL (Mac / iPhone / iPad)
+--------------------------------
+- Native: S/MIME certificates only. No native OpenPGP.
+- Mac options: Thunderbird (recommended), or GPG Suite/GPG Mail
+  (gpgtools.org, paid support) inside Apple Mail.
+- iPhone/iPad: no built-in OpenPGP. Read ordinary mail there; do
+  encrypted family mail on the computer. If a sensitive message arrives
+  while you are away, wait until you are at your computer rather than
+  asking the sender to resend it unencrypted.
+
+PROTON MAIL
+-----------
+- OpenPGP is built in; Proton-to-Proton mail is end-to-end automatically.
+- You can import family members' public keys in Proton settings to mail
+  non-Proton addresses with PGP, and Proton can publish your public key.
+- If you already live in Proton, keep your family key consistent: either
+  use the Proton-managed key as your family key (export its public key
+  for the directory and verify its fingerprint like everyone else), or
+  use Thunderbird with a separate key. One person, one family key —
+  two keys for the same person guarantees confusion.
+
+YAHOO / ICLOUD / OTHER WEBMAIL
+------------------------------
+- No native OpenPGP in the web interface or phone apps.
+- Connect the account to Thunderbird and use your key there. Your
+  address and old mail stay exactly where they are.
+
+EVERYDAY RULES, WHATEVER THE APP
+--------------------------------
+1. Sign family mail by default. Encrypt when the contents would hurt if
+   forwarded, leaked or read by a provider: documents, IDs, account or
+   medical/legal details, passwords (better: never email passwords at
+   all — use the password manager's sharing feature).
+2. Subject lines are postcards. "Re: paperwork" good. Account numbers,
+   diagnoses and codes in a subject line: never.
+3. Check the recipient address character by character before encrypting.
+   Encryption to the wrong person's key is just very secure misdelivery.
+4. A valid signature proves the key, not the story. Money/code/secrecy
+   requests still get the verification-code callback, every time.
+5. Keep the app updated. An unpatched mail app with your private key in
+   it is a safe with the door labelled.

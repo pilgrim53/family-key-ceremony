@@ -1,0 +1,97 @@
+DUMMY WALKTHROUGH — REHEARSE EVERY PROMPT BEFORE THE FAMILY DOES
+=================================================================
+Throwaway identity, throwaway passphrase, files deleted at the end.
+Maximise your terminal window first: the passphrase prompt
+(pinentry) refuses to draw in a too-small window
+("Screen or window too small").
+
+RUN THIS
+--------
+./Downloads/family-security-usb-v2/key-ceremony.sh --rehearsal
+
+ANSWER, IN ORDER
+----------------
+1. Household:                 Household 9
+2. Your full name:            Ada Practice
+3. Your email address:        ada@example.invalid
+4. Type that email again:     ada@example.invalid
+5. Passphrase invented...?    READY
+6. Type CREATE...             CREATE
+7. Passphrase prompt (masked, everyone looks away):
+   invent a throwaway 5-word phrase, e.g. five random words you will
+   forget on purpose. Enter it, then enter it again to confirm.
+   NOTE: you will be asked for this same passphrase several more
+   times during the proof steps (adding the encryption subkey,
+   exporting the private backup, decrypting the test, signing with
+   the imported backup). Same phrase every time. Warn the family
+   about this so nobody thinks they did something wrong.
+8. Fingerprint is displayed. Read it aloud, then:
+   Type the LAST 8 characters:  (copy them from the screen)
+9. Import at home within 48 hours...?   YES
+10. Stick in hand / initialled? Press Enter.
+11. Delete the dummy folder?   DELETE
+
+WHAT SUCCESS LOOKS LIKE
+-----------------------
+- "Backup verified."
+- DONE, Ada Practice, with fingerprint, public key path (central),
+  private backup + revocation paths (household-private).
+- After DELETE: ~/ceremony-rehearsal is gone.
+- ls /dev/shm | grep keyceremony   ->  no output (RAM wiped).
+
+THEN DO A SECOND TURN AS YOUR PARTNER WOULD
+-------------------------------------------
+Run --rehearsal again as Ben Practice / ben@example.invalid with a
+different throwaway passphrase. Practise being the facilitator:
+looking away, reading the fingerprint back, initialling paper,
+closing the terminal between turns. Delete at the end.
+
+QUESTIONS THE HOUSEHOLDS WILL ASK — AND YOUR ANSWERS
+----------------------------------------------------
+"Why can't you just make my key for me?"
+  Because then I'd hold your identity. A signature from your key must
+  mean YOU sent it. I centralize public keys only — like a phone book,
+  not like a key cabinet.
+
+"What if I forget the passphrase?"
+  Nobody can recover it, including me. That's the point. Password
+  manager at home within 48 hours, sheet 06. Forget it before import
+  and we simply redo your turn and revoke the old key.
+
+"Why am I typing the passphrase so many times?"
+  Each proof step unlocks the key separately: creation, encryption
+  subkey, private backup export, decrypt test, backup-import test.
+  Same phrase each time. Annoying once, reassuring forever.
+
+"What is the fingerprint for?"
+  It's the key's identity number. Reading it aloud here, in person,
+  proves the public key in my central folder is really yours and not
+  a substitute someone slipped in. Later, everyone checks it again
+  when importing.
+
+"What goes on our stick? What do you keep?"
+  Your stick: your two private backups (passphrase-locked),
+  revocation certificates, sheets, and later all eight public keys.
+  I keep: eight public keys and the fingerprint directory. No
+  private keys, no passphrases, ever.
+
+"What if we lose the stick?"
+  Tell me the same day. The private backups are passphrase-locked,
+  which buys time. If it doesn't turn up, we revoke and redo.
+
+"Do I have to encrypt every email now?"
+  No. Sign family mail by default; encrypt when contents would hurt
+  if forwarded or leaked. Subject lines are never protected.
+
+"Can I use Gmail/Outlook/Apple Mail on my phone for this?"
+  Not natively. Thunderbird on the computer, connected to the same
+  address, is the family standard. Sheet 03 has the full map.
+
+"Why does it expire in 2 years?"
+  Safety net. Before expiry you extend it in a minute and send me the
+  updated public key. Your private key and passphrase don't change.
+
+"What is the revocation certificate?"
+  The kill switch. If your private key is ever lost or stolen, that
+  file lets us tell the world "this key is dead, don't trust it."
+  It lives on your stick with the private backup. Guard both.

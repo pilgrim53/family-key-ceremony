@@ -1,0 +1,178 @@
+THE FAMILY KEY CEREMONY — EVERYTHING IN ONE SITTING
+====================================================
+Four households, eight people, eight OpenPGP key pairs. One laptop
+(Pilgrim's Kali laptop, or a couple's own laptop if they bring one),
+one script, about an hour if all eight are together — or about
+15 minutes per couple if done household by household.
+
+THE DESIGN IN ONE PARAGRAPH
+---------------------------
+Each person sits at the keyboard themselves, types their own name,
+email and passphrase, and runs the ceremony script. The key is created
+in a temporary folder in RAM (/dev/shm), never in Pilgrim's normal keyring
+and never written to the laptop's disk. The PUBLIC key and fingerprint
+go to Pilgrim's central family folder. The PRIVATE key backup and
+revocation certificate go directly onto that household's USB stick,
+protected by the owner's passphrase. The script then proves the backup
+works, wipes the RAM folder, and the terminal is closed. Pilgrim ends
+the day holding eight public keys and eight fingerprints — and zero
+private keys, zero passphrases.
+
+THE HONEST TRADE
+----------------
+Generating on your own computer at home is still the purist ideal.
+This ceremony trades a little of that ideal for the thing that actually
+matters: it gets done. The residual trust is that Pilgrim's laptop is
+not compromised or keylogged. Mitigations: network off during the
+ceremony, keys only in RAM, owner types the passphrase with everyone
+else looking away, backup verified, RAM wiped, terminal closed.
+If a couple brings their own laptop, run the same script there —
+private key then never leaves their machine at all. Best of both.
+
+BEFORE THE DAY — MARTIN (30 minutes, once)
+------------------------------------------
+1. Rehearse: run  ./key-ceremony.sh --self-test
+   It creates a dummy key in RAM, exports, tests and wipes. Then run
+   ./key-ceremony.sh --rehearsal for the full dummy flow.
+2. Charge the laptop, plug it in, set screen to stay awake for an hour.
+3. Create the central folder once:  mkdir -p ~/family-public-keys
+   (v3 finds it automatically and syncs public keys both ways.)
+4. Label the four sticks by household. Copy the whole v3 package to
+   each stick — sheets, both scripts, public-keys/ and
+   PRIVATE-DO-NOT-SHARE/ folders included. Nothing to assemble.
+5. Print: this sheet, 04 best practices, 05 directory, 06 home import.
+   Have pens. Fingerprints get read aloud and initialled on paper.
+6. Optional hardening: check swap with  swapon --show
+   RAM folders can swap to disk. For the ceremony you may run
+        sudo swapoff -a        (before)
+        sudo swapon -a         (after)
+   Only if the machine has comfortable free RAM. Not required; noted
+   so the choice is conscious, not accidental.
+
+BEFORE THE DAY — EACH PERSON (10 minutes, at home)
+--------------------------------------------------
+1. Know the exact email address for your key — the one family mails.
+2. Invent your passphrase: 5–7 random words forming a silly picture
+   only you would invent. Practise typing it. Do NOT write it in a
+   phone note, text it to anyone, or reuse a password. You will store
+   it in your password manager when you get home; until then it lives
+   in your head. If you must write it down, sealed envelope, important-
+   documents drawer, never travelling with the stick.
+3. Bring your household stick. Phones away during your turn.
+
+THE HOUR — ALL EIGHT TOGETHER
+-----------------------------
+0:00–0:05  Pilgrim explains: public = share with everyone; private =
+           never leaves your stick/home computer; passphrase = yours
+           alone, nobody watches you type it; fingerprint = how we
+           know the public key really belongs to you.
+0:05–0:53  Eight turns, ~6 minutes each (script below). Partner may
+           stay for name/email/fingerprint, steps away or turns around
+           for passphrase entry. No photos of screens. No exceptions,
+           no teasing about it — the looking-away is the ritual.
+0:53–1:00  Read the directory aloud, everyone initials their own
+           fingerprint line on the printed 05 sheet. No copying step:
+           each turn already left every public key collected so far
+           on that household's stick. Agree the 48-hour deadline.
+
+Per couple, separate visit: same flow, ~15 minutes — 2 intro,
+4–5 per person, 2 directory/initials, coffee with the time saved.
+
+EACH PERSON'S TURN — STEP BY STEP
+---------------------------------
+Pilgrim, before the turn:
+- Wi-Fi/network OFF (airplane mode is fine). Browser closed.
+- Household stick plugged in.
+- Fresh terminal, in the stick folder containing key-ceremony.sh.
+
+Owner sits at the keyboard and runs ONE command, no arguments:
+    ./key-ceremony.sh
+The script finds its own folders, runs pre-flight checks (gpg,
+writable stick, RAM, space, clock, duplicate-email guard) before
+the first prompt, and refuses to run from the wrong place.
+
+The script then walks the owner through:
+1. Household, full name, email — typed by the owner, shown back for
+   a spelling check. Email typos here haunt every later step; read it
+   character by character. Type CREATE to proceed.
+2. Passphrase creation (pinentry prompt, masked). Everyone else looks
+   away. Enter it twice. The script never sees or logs it; it is never
+   typed on a command line, so it never lands in shell history.
+3. Key generation in RAM: Ed25519 signing key + Curve25519 encryption
+   subkey, 2-year expiry.
+4. Exports and distribution, automatically:
+   - PUBLIC key  -> stick public-keys/ AND Pilgrim's central folder
+                    (Firstname-Lastname-public.asc), plus every
+                    predecessor's public key synced onto this stick
+   - PRIVATE backup + revocation certificate -> household stick
+                    PRIVATE-DO-NOT-SHARE/ only, verified non-empty
+                    and absent from every public folder
+   The private backup is encrypted with the owner's passphrase.
+   Re-running a finished turn creates nothing: it verifies and
+   re-prints the receipt (idempotent).
+5. Proof, automatically: a test message is encrypted to the new key
+   and decrypted; then the private backup is imported into a second
+   fresh RAM folder and used to sign. If the backup or passphrase were
+   broken, you find out now, not during an emergency.
+6. Fingerprint display. Owner reads it aloud; Pilgrim compares it with
+   the central directory entry the script just wrote; owner initials
+   the printed sheet. This in-person check is the whole point of
+   gathering — do not skip it because the script "already saved it."
+7. Owner confirms the stick is in their hand, presses Enter, script
+   kills the agent and deletes the RAM folders. Close the terminal.
+   Next person, fresh terminal.
+
+WHAT EACH PARTY LEAVES WITH
+---------------------------
+- Each household: stick with both partners' passphrase-protected
+  private backups + revocation certificates, all instruction sheets,
+  and every public key collected so far + directory — automatically,
+  no copy-back step to forget.
+- Pilgrim, centrally: eight public .asc files, the fingerprint
+  directory (file + initialled paper), no private keys, no passphrases.
+- Each person: a passphrase in their head, to be put in their password
+  manager at home, and a 48-hour deadline to import at home (sheet 06).
+
+AFTER THE CEREMONY — MARTIN
+---------------------------
+1. Nothing to copy: v3 already synced public keys and the registry
+   to each stick and the central folder during each turn. (Sending
+   the public folder by email remains fine — public keys are public;
+   the directory fingerprints let everyone verify what they got.)
+2. Import the eight public keys into your own keyring/Thunderbird,
+   verify each fingerprint against the initialled paper, mark verified.
+   Optionally locally sign them (gpg --lsign-key) as the family registrar.
+3. Chase the 48-hour home imports kindly, once. Then a signed test
+   message from each person, one encrypted round-trip per household.
+4. Keep the paper directory with the binder. It is the root of trust
+   if files and memories ever disagree.
+
+IF SOMETHING GOES WRONG MID-TURN
+--------------------------------
+- Typo in name/email spotted before CREATE: Ctrl-C, rerun. Nothing was
+  created. Spotted after: finish, then revoke that key and redo the
+  turn. Do not live with a wrong-email key.
+- Passphrase entries do not match: pinentry asks again. Slow down.
+- Script errors: pre-flight failures happen before any prompt;
+  mid-turn errors stop and wipe RAM on exit. Fix the cause, rerun.
+  A half-finished turn leaves no usable private key anywhere — by
+  design — and a finished turn re-run is a verified no-op.
+- Stick unplugged/lost later: private backup is passphrase-protected,
+  which buys time, not immunity. Tell Pilgrim same day; if the stick
+  does not turn up, revoke and redo that person's key.
+- Forgot passphrase before home import: the backup is a brick. Redo
+  the ceremony turn for that person and revoke the old key. This is
+  why the 48-hour import + password-manager step matters.
+
+APPENDIX — WHAT THE SCRIPT DOES, IN PLAIN COMMANDS
+--------------------------------------------------
+For the curious; nobody needs to type these by hand.
+    export GNUPGHOME=$(mktemp -d /dev/shm/keyceremony.XXXXXX)
+    chmod 700 "$GNUPGHOME"
+    gpg --quick-generate-key "Name <email>" ed25519 sign 2y
+    gpg --quick-add-key <fingerprint> cv25519 encr 2y
+    gpg --armor --export email > central/Name-public.asc
+    gpg --armor --export-secret-keys email > stick/Name-PRIVATE-backup.asc
+    # revocation cert copied from $GNUPGHOME/openpgp-revocs.d/
+    # encrypt/decrypt + backup-import/sign tests
+    gpgconf --kill agent; rm -rf "$GNUPGHOME"

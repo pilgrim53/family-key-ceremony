@@ -1,0 +1,47 @@
+FAMILY SECURITY USB — START HERE (CEREMONY EDITION v3)
+====================================================
+Four households, eight people, eight personal OpenPGP key pairs.
+Revised 2026-12-21: nobody has homework. We do it together, in one
+sitting, at one laptop — see 02-KEY-CEREMONY-ONE-HOUR.txt.
+
+HOW IT WORKS
+------------
+At the ceremony each person sits at the keyboard, runs the script,
+types their own passphrase while everyone else looks away, and leaves
+with their passphrase-protected private-key backup on their household
+stick. Public keys and fingerprints are centralized with Pilgrim and
+copied back to every stick. Pilgrim holds no private keys and no
+passphrases — that is the design, not an oversight.
+
+WHAT IS ON THIS STICK
+---------------------
+01-START-HERE.txt                 This file.
+02-KEY-CEREMONY-ONE-HOUR.txt      The one-sitting procedure, step by step.
+key-ceremony.sh                   The script each person runs. ONE
+                                  command, no arguments, from the stick.
+home-import.sh                    The 48-hour home step. Also one
+                                  command, no arguments, from the stick.
+03-EMAIL-APPS.txt                 Keys in Thunderbird, Gmail, Outlook,
+                                  Apple Mail, Proton, Yahoo, iCloud.
+04-ONLINE-BEST-PRACTICES.txt      The household security one-sheet.
+05-PUBLIC-KEY-DIRECTORY.txt       Eight people, emails, fingerprints.
+06-HOME-IMPORT-48-HOURS.txt       Import your key at home within 48 hours.
+public-keys/                      PUBLIC keys, collected automatically
+                                  by the script. Nobody copies by hand.
+PRIVATE-DO-NOT-SHARE/             Your household's private backups only.
+                                  Never copy this folder for anyone.
+PRINT/                            Printable copies of the sheets.
+
+THE RULES THAT DO NOT BEND
+--------------------------
+- Your private key and passphrase are yours alone. Not Pilgrim's, not
+  your partner's, not "just in case." Nobody asks, nobody offers.
+- Public keys are public. Share them freely; verify fingerprints
+  against the directory before trusting one.
+- Subject lines are postcards — no secrets in them, encrypted or not.
+- Money/code/secrecy requests get the family verification code and a
+  callback to a trusted number, even if the message looks signed and
+  the voice sounds like family. Keys prove a key was used, not that
+  a person is safe.
+- Lost stick or forgotten passphrase: tell Pilgrim the same day.
+  Speed limits damage; embarrassment multiplies it.

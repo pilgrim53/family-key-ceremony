@@ -1,0 +1,68 @@
+KEY CEREMONY REHEARSAL — PRACTICE EMAILS (30 MINUTES, DUMMY KEYS ONLY)
+======================================================================
+Everything here uses fake people. Delete it all at the end.
+
+SETUP (5 min)
+-------------
+mkdir -p ~/ceremony-rehearsal/central ~/ceremony-rehearsal/household-private
+cp ~/Downloads/family-security-usb-v2/key-ceremony.sh ~/ceremony-rehearsal/
+cd ~/ceremony-rehearsal
+./key-ceremony.sh --self-test
+
+TWO DUMMY TURNS (12 min)
+------------------------
+Run the full ceremony twice, exactly as the family will:
+  ./key-ceremony.sh ~/ceremony-rehearsal/central ~/ceremony-rehearsal/household-private
+Turn 1: Household 9 / Ada Practice / ada@example.invalid
+        passphrase: a throwaway 5-word phrase you will forget on purpose
+Turn 2: Household 9 / Ben Practice / ben@example.invalid
+        different throwaway passphrase
+Practise the choreography, not just the commands: looking away during
+passphrase entry, reading fingerprints aloud, initialling paper,
+closing the terminal between turns, checking RAM is clean:
+  ls /dev/shm | grep keyceremony     (no output = clean)
+Inspect the results:
+  ls central/ household-private/ && cat central/fingerprints.tsv
+
+PRACTICE EMAILS WITHOUT A MAIL SERVER (8 min)
+---------------------------------------------
+Import Ada's private backup + Ben's public key into a RAM keyring and
+send Ben an encrypted, signed "email" as a file; then reverse roles.
+  export GNUPGHOME=$(mktemp -d /dev/shm/rehearsal.XXXXXX); chmod 700 $GNUPGHOME
+  gpg --import household-private/Ada-Practice-PRIVATE-backup.asc
+  gpg --import central/Ben-Practice-public.asc
+  gpg --fingerprint ben@example.invalid
+  # compare with central/fingerprints.tsv before trusting it
+  echo "Practice: the eagle has landed. Dinner Sunday." > msg.txt
+  gpg --armor --encrypt --sign -r ben@example.invalid msg.txt
+  # produces msg.txt.asc — open it, see that it is unreadable armour
+Then Ben's side: fresh RAM home, import Ben private + Ada public,
+decrypt msg.txt.asc, confirm "Good signature" from Ada.
+Wipe both RAM homes when done:
+  gpgconf --kill agent; rm -rf $GNUPGHOME; unset GNUPGHOME
+
+THUNDERBIRD DRY RUN (optional, 10 min)
+--------------------------------------
+If Thunderbird is installed: create a local test profile/account only
+if you already know how; otherwise skip — the real home-import sheet
+(06) is the guide, and importing a dummy private key into your real
+profile just creates clutter to delete later. Better rehearsal:
+read sheet 06 aloud and note every step a kid would stumble on.
+Those stumbles are your ceremony-day coaching notes.
+
+FAILURE DRILLS (5 min, talk-through)
+-------------------------------------
+1. Wrong fingerprint read aloud: what do you say? ("Stop. We compare
+   again. Nobody initials anything until they match.")
+2. Passphrase mismatch at pinentry: slow down, third try, then abort
+   and rerun the turn. Nothing is created until it succeeds.
+3. Stick not mounted / wrong path: script refuses, fix path, rerun.
+4. Someone asks you to "just hold my passphrase for me": the answer
+   is a kind, flat no, plus the password-manager conversation.
+
+CLEANUP
+-------
+rm -rf ~/ceremony-rehearsal
+ls /dev/shm | grep -E 'keyceremony|rehearsal'   (no output = clean)
+Dummy keys, dummy passphrases, dummy mail: all gone. Real ceremony
+starts from a clean table.

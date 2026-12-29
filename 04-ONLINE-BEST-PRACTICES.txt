@@ -1,0 +1,105 @@
+ONLINE BEST PRACTICES — THE FAMILY ONE-SHEET
+============================================
+Print this. Fridge door beats good intentions.
+
+1. PASSWORDS: ONE MANAGER, NO REPEATS
+-------------------------------------
+- Use a password manager (Bitwarden, 1Password, Apple/Google built-in —
+  pick one and actually use it). Every account gets a long, unique
+  password the manager invents. You memorize one strong passphrase.
+- Turn on passkeys where offered (email, banking, Apple/Google,
+  password manager). A passkey cannot be phished by a look-alike site.
+- Where passkeys are not offered, turn on two-factor authentication.
+  Authenticator app beats text-message codes; text beats nothing.
+- Save recovery codes in the manager AND printed in your emergency
+  binder. A locked account with no recovery path is a self-inflicted
+  outage.
+
+2. EMAIL IS THE MASTER KEY — GUARD IT LIKE ONE
+----------------------------------------------
+- Whoever controls your email can reset almost everything else.
+  Strongest passphrase + passkey/2FA on email first, before anything.
+- Keep a separate banking-only email address used for nothing else:
+  no shopping, no newsletters, no signups. Anything arriving there that
+  is not from your bank is suspicious by definition.
+- Never sign in through a link in an email or text. Close the message,
+  open the app or type the address yourself, then sign in.
+
+3. THE VERIFICATION CODE AND THE CALLBACK
+------------------------------------------
+- The family has a verification word/phrase agreed in person. Any
+  unexpected request for money, gift cards, codes, or secrecy — by
+  phone, text, email, or a voice that sounds exactly like family —
+  gets: "What's the code?" plus a callback to a number you already
+  trust, placed by you.
+- AI can clone a voice from seconds of audio. Familiar voice + urgency
+  + secrecy = scam until proven otherwise. Slow is safe. A real family
+  emergency survives a two-minute callback.
+- Banks, police, CRA/IRS and tech support do not ask for gift cards,
+  crypto, remote-access installs, or your one-time codes. Ever.
+  Hang up and call the number on the back of your card.
+
+4. UPDATES, DEVICES, BACKUPS
+-----------------------------
+- Turn on automatic updates for phone, computer, browser and router.
+  Patch fast: the gap between a flaw being announced and exploited is
+  now hours, not months. Restart when updates ask.
+- Lock screens on, short auto-lock, Find My / Find My Device on.
+  A lost phone should be an inconvenience, not an identity theft.
+- Back up what you cannot replace (photos, documents): one copy on the
+  device, one on an external drive/USB at home, one off-site or cloud.
+  Test restoring one file twice a year. Untested backup = hope.
+- Home Wi-Fi: WPA3/WPA2, long passphrase, router admin password changed
+  from default, firmware updated. Guest network for visitors and gadgets.
+
+5. CLICKS, ATTACHMENTS, QR CODES
+--------------------------------
+- Unexpected attachment or link, even from a known name: verify by
+  another channel before opening. Accounts get hijacked; names lie.
+- Check sender addresses letter by letter. Hover/long-press links to
+  see where they really go. Urgency and threats are the tell.
+- QR codes are links you cannot read. Do not scan codes from emails,
+  texts, parking meters or "your package is held" notices. Go to the
+  official app/site yourself.
+- Download software only from the maker's own site or your device's
+  app store. No "free" converters, cleaners, or driver updaters.
+
+6. MONEY AND IDENTITY
+----------------------
+- Credit freeze or fraud alert at Equifax Canada and TransUnion Canada
+  for every adult; check what Manitoba currently offers and renew as
+  required. It blocks new-account fraud while you sleep.
+- Turn on transaction alerts for bank and credit cards. Read statements.
+  Small test charges precede big thefts.
+- Never email photos of IDs, cards, or signed documents unencrypted.
+  Use the family keys, the bank's secure upload, or hand delivery.
+- Shred statements and pre-approved offers. Lock the mailbox if you can.
+
+7. SOCIAL MEDIA AND OVERSHARING
+--------------------------------
+- Assume anything posted is permanent and public, whatever the privacy
+  setting claims this month. No travel dates while away, no school/
+  routine details for kids, no photos of documents, tickets or keys.
+- "What was your first car / mother's maiden name" quizzes are
+  security-question harvesting. Do not play.
+- Friend/follow requests from people you already know = possible clone
+  accounts. Verify before accepting, and never send them money or codes.
+
+8. WHEN SOMETHING FEELS WRONG
+------------------------------
+- Stop. Do not click, pay, install, or "fix it" under time pressure.
+  Pressure is the weapon; time is your armour.
+- Call the institution on a number you trust, or call Pilgrim/family.
+  Asking is free. Wiring money is not.
+- If you did click/pay/share: say so immediately, same day. Change
+  passwords from a clean device, call the bank, freeze credit, keep
+  screenshots. Speed limits damage; embarrassment multiplies it.
+- Keep the emergency binder current: contacts, muster point, account
+  inventory (institutions, not passwords), insurance, recovery codes.
+  One copy at home, one with a trusted person.
+
+THE SHORT VERSION
+-----------------
+Password manager + passkeys. Guard email. Verify by callback + code.
+Update everything. Back up and test. Slow down when pressured.
+When in doubt, ask before you act — that is the whole system.

@@ -1,0 +1,91 @@
+FAMILY PUBLIC-KEY DIRECTORY — EIGHT PEOPLE, FOUR HOUSEHOLDS
+============================================================
+Public information only. Safe to copy, email and print. NEVER add a
+private key or passphrase to this file.
+
+HOW TO FILL THIS IN
+-------------------
+1. At the key ceremony (02-KEY-CEREMONY-ONE-HOUR.txt) each person runs
+   the script themselves; the public key lands in Pilgrim's central
+   folder and the private backup on their household stick.
+2. Each person reads their FULL fingerprint aloud at the ceremony and
+   initials their line on the printed copy of this directory.
+3. Pilgrim records it here with the ceremony date, then copies the
+   updated directory + all eight public keys to every household stick.
+4. At home (06-HOME-IMPORT-48-HOURS.txt) everyone imports the other
+   seven keys and checks each fingerprint against this directory
+   before marking it verified/accepted.
+
+
+HOUSEHOLD 1
+-----------
+Person A
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+Person B
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+
+HOUSEHOLD 2
+-----------
+Person A
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+Person B
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+
+HOUSEHOLD 3
+-----------
+Person A
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+Person B
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+
+HOUSEHOLD 4
+-----------
+Person A
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+Person B
+  Name:
+  Email:
+  Public key file:        -public.asc
+  Fingerprint:
+  Created / expires:
+  Verified by / date / how:
+
+CHANGES LOG (new keys, renewals, revocations — date every change)
+------------------------------------------------------------------
+Date        Person              Change                  Verified how
+----------  ------------------  ----------------------  --------------
